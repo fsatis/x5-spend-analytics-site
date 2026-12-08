@@ -1,0 +1,218 @@
+---
+---
+@import "jekyll-theme-cayman";
+
+/* ===== Палитра дашборда X5 Spend Analytics (из template.html) ===== */
+:root{
+  --bg:#f4f6f8; --bg2:#e9edf1; --card:#ffffff; --line:#dde3ea; --line2:#ecf0f4;
+  --fg:#181c22; --mut:#5d6a7a; --dim:#6b7787; --zb:rgba(24,28,34,.04);
+  --acc:#e30613; --acc-hover:#b90511; --acc2:#2563eb;
+  --warn:#b45309; --bad:#dc2626; --ok:#059669; --vio:#7c3aed;
+  --accent-dim:rgba(227,6,19,.09); --accent-line:rgba(227,6,19,.35);
+  --shadow:0 1px 2px rgba(24,28,34,.05),0 6px 24px -8px rgba(24,28,34,.1);
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121419; --bg2:#1a1e26; --card:#191d25; --line:#2a303c; --line2:#232833;
+    --fg:#e9ecf1; --mut:#9aa5b4; --dim:#8a96a6; --zb:rgba(233,236,241,.045);
+    --acc:#ff5c63; --acc-hover:#ff787e; --acc2:#6ea8ff;
+    --warn:#f0a13c; --bad:#f87171; --ok:#34d399; --vio:#b39bff;
+    --accent-dim:rgba(255,92,99,.14); --accent-line:rgba(255,92,99,.4);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px -8px rgba(0,0,0,.4);
+  }
+}
+
+/* ===== База ===== */
+body{
+  margin:0;
+  background:radial-gradient(1200px 700px at 15% 0%, var(--bg2) 0%, var(--bg) 55%) fixed;
+  color:var(--fg);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--acc2)}
+a:hover{color:var(--acc)}
+#skip-to-content:focus{background:var(--acc);outline:thick solid var(--acc)}
+
+/* ===== Шапка: карточка с красной акцентной полосой (как .kpi в дашборде) ===== */
+.page-header{
+  color:var(--fg);
+  text-align:left;
+  background:var(--card);
+  border-top:3px solid var(--acc);
+  border-bottom:1px solid var(--line);
+  box-shadow:var(--shadow);
+  padding:2rem 1.5rem;
+}
+@media screen and (min-width: 64em){
+  .page-header{padding-left:calc(50% - 31rem);padding-right:calc(50% - 31rem)}
+}
+.project-name{
+  font-weight:700;
+  font-size:1.9rem;
+  color:var(--fg);
+}
+@media screen and (min-width: 42em){
+  .project-name{font-size:2.3rem}
+}
+.project-name::after{
+  content:"";
+  display:inline-block;
+  width:11px;
+  height:11px;
+  border-radius:3px;
+  background:var(--acc);
+  margin-left:14px;
+  vertical-align:middle;
+}
+.project-tagline{
+  color:var(--mut);
+  opacity:1;
+  font-weight:normal;
+  margin-bottom:1.4rem;
+}
+.btn{
+  display:inline-block;
+  color:var(--fg);
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:.55rem 1.15rem;
+  font-size:.95rem;
+  transition:background .12s, border-color .12s, color .12s;
+}
+.btn:hover{
+  color:#fff;
+  background:var(--acc);
+  border-color:transparent;
+  text-decoration:none;
+}
+@media screen and (max-width: 42em){
+  .btn{display:inline-block;width:auto}
+}
+
+/* ===== Контент: белая карточка на градиенте ===== */
+.main-content{
+  max-width:64rem;
+  margin:1.75rem auto 2.5rem;
+  padding:2rem 2.5rem;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  font-size:1rem;
+  word-wrap:break-word;
+}
+@media screen and (max-width: 42em){
+  .main-content{padding:1.5rem 1.1rem}
+}
+.main-content :first-child{margin-top:0}
+
+/* Заголовки — как в дашборде: плотные, тёмные, разделитель под h2 */
+.main-content h1,
+.main-content h2,
+.main-content h3,
+.main-content h4,
+.main-content h5,
+.main-content h6{
+  color:var(--fg);
+  font-weight:600;
+}
+.main-content h1{font-size:1.7rem;line-height:1.3}
+.main-content h2{
+  font-size:1.2rem;
+  margin-top:2.2rem;
+  padding-bottom:.5rem;
+  border-bottom:1px solid var(--line2);
+}
+.main-content h3{font-size:1.05rem}
+.main-content p{color:var(--fg)}
+.main-content strong{color:var(--fg);font-weight:700}
+.main-content ul li::marker{color:var(--acc)}
+.main-content li{color:var(--fg)}
+.main-content li ul li{color:var(--mut)}
+
+/* Код — как .cat-tag / .lgval в дашборде */
+.main-content code{
+  font-family:var(--mono);
+  font-size:.9em;
+  color:var(--fg);
+  background:var(--bg2);
+  border:1px solid var(--line2);
+  border-radius:5px;
+  padding:1px 5px;
+}
+.main-content pre{
+  font-family:var(--mono);
+  font-size:.88rem;
+  color:var(--fg);
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:.9rem 1rem;
+  margin-top:0;
+  margin-bottom:1rem;
+  overflow:auto;
+}
+.main-content pre>code{
+  color:var(--fg);
+  background:transparent;
+  border:0;
+  padding:0;
+}
+
+/* Цитаты и kbd — плашки в стиле карточек-аномалий */
+.main-content blockquote{
+  color:var(--mut);
+  background:var(--bg2);
+  border-left:3px solid var(--acc);
+  border-radius:0 10px 10px 0;
+  padding:.6rem 1rem;
+  margin-left:0;
+}
+.main-content blockquote>:first-child{margin-top:0}
+.main-content blockquote>:last-child{margin-bottom:0}
+.main-content kbd{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--fg);
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-radius:5px;
+  box-shadow:none;
+}
+
+/* Таблицы — шапка как th дашборда: мелкая, капсом, с разделителем */
+.main-content table{border-collapse:collapse}
+.main-content table th,
+.main-content table td{
+  border:1px solid var(--line2);
+  padding:.55rem .9rem;
+  color:var(--fg);
+}
+.main-content table th{
+  color:var(--dim);
+  font-size:11px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  border-bottom:1px solid var(--line);
+  background:var(--card);
+}
+.main-content table tr:nth-child(odd) td{background:var(--zb)}
+.main-content hr{height:1px;background:var(--line);border:0}
+
+/* Подвал внутри карточки */
+.site-footer{
+  border-top:1px solid var(--line2);
+  color:var(--dim);
+  font-size:.9rem;
+  margin-top:2.5rem;
+}
+.site-footer a{color:var(--mut)}
+.site-footer a:hover{color:var(--acc)}
+.site-footer-owner{font-weight:600;color:var(--dim)}
+.site-footer-credits{color:var(--dim)}
